@@ -135,12 +135,18 @@ function Notes() {
 }
 
 export default function App() {
-  const [page, setPage] = useState('Tasks')
+  const currentPage = () => location.hash === '#notes' ? 'Notes' : 'Tasks'
+  const [page, setPage] = useState(currentPage)
+  useEffect(() => {
+    const navigate = () => setPage(currentPage())
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [])
   return <>
     <header><nav>
       <strong><BookOpen/>Daybook</strong>
-      <button aria-pressed={page === 'Tasks'} onClick={() => setPage('Tasks')}><ListChecks/>Tasks</button>
-      <button aria-pressed={page === 'Notes'} onClick={() => setPage('Notes')}><NotebookPen/>Notes</button>
+      <button aria-pressed={page === 'Tasks'} onClick={() => { location.hash = 'tasks' }}><ListChecks/>Tasks</button>
+      <button aria-pressed={page === 'Notes'} onClick={() => { location.hash = 'notes' }}><NotebookPen/>Notes</button>
       <b title="Nguyễn Nam Khánh">NK</b>
     </nav></header>
     <main>
@@ -149,6 +155,11 @@ export default function App() {
         <h1>My {page.toLowerCase()}</h1>
       </section>
       {page === 'Tasks' ? <Tasks/> : <Notes/>}
+      {import.meta.env.MODE === 'pages' && <footer>
+        <small>Demo · Saved in this browser</small>
+        <a href="exercise1/">API examples</a>
+        <a href="LAB5_Nguyen_Nam_Khanh_26560028.pdf">Lab report</a>
+      </footer>}
     </main>
   </>
 }

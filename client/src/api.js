@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 
 export async function request(path, method = 'GET', data, signal) {
+  if (import.meta.env.MODE === 'pages') {
+    const { localRequest } = await import('./local')
+    signal?.throwIfAborted()
+    return localRequest(path, method, data)
+  }
   const response = await fetch(import.meta.env.VITE_API_URL + path, {
     method, signal,
     headers: data ? { 'Content-Type': 'application/json' } : {},

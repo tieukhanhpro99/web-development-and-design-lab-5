@@ -4,6 +4,12 @@ Nguyễn Nam Khánh · 26560028 · Web Development and Design
 
 Ứng dụng quản lý công việc và ghi chú. Backend Express 5 và frontend React chạy độc lập. Dùng Node.js 22.12+ hoặc 24 và npm.
 
+## GitHub Pages
+
+[Mở Tasks](https://tieukhanhpro99.github.io/web-development-and-design-lab-5/#tasks) · [Mở Notes](https://tieukhanhpro99.github.io/web-development-and-design-lab-5/#notes) · [Ví dụ API](https://tieukhanhpro99.github.io/web-development-and-design-lab-5/exercise1/) · [Báo cáo PDF](LAB5_Nguyen_Nam_Khanh_26560028.pdf)
+
+Bản Pages lưu công việc và ghi chú trong localStorage của từng trình duyệt. Các trang bài tập API hiển thị kết quả do `api/examples.js` thu từ Express trong lúc build. Khi push lên main, GitHub Actions chạy kiểm thử và triển khai lại trang. Để kiểm tra trực tiếp HTTP, CORS và Postman, chạy bản đầy đủ dưới đây.
+
 ## Chạy từ bản tải về
 
 Mở hai terminal tại thư mục chứa README này.
