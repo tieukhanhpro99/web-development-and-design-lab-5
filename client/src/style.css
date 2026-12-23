@@ -1,0 +1,59 @@
+* { box-sizing:border-box }
+body { background:#f9f8f3; color:#203e36; font:16px/1.5 system-ui,sans-serif }
+header { background:#fffefa; border-bottom:1px solid #e4e6de }
+nav, .row, strong, button, li, .toolbar, .add, label { display:flex; align-items:center; gap:8px }
+nav { max-width:1040px; padding:18px 24px; margin:auto }
+strong { font: bold 26px Georgia; letter-spacing:-1px; margin-right:32px }
+strong svg { width:29px; height:29px; color:#26715a }
+b { margin-left:auto; border-radius:50%; padding:9px; background:#f7e3b8; font-size:13px }
+main { margin:48px auto; width:min(760px,92%) }
+section { background:#e6eee1 url('./hills.svg') right bottom / auto 100% no-repeat; padding:32px; border-radius:20px; margin-bottom:24px }
+time { font-size:14px; font-weight:550; color:#46685a }
+h1 { font: bold 46px/1.15 Georgia; letter-spacing:-1.8px; margin:6px 0 0 }
+button, input, textarea, select { font:inherit; border:none; background:transparent; color:inherit; padding:10px; border-radius:9px }
+button, select { cursor:pointer; font-size:14px; font-weight:550; color:#566960 }
+button:disabled, select:disabled { cursor:default; opacity:.6 }
+button:hover:enabled, nav button[aria-pressed=true], .toolbar button[aria-pressed=true] { background:#e1eee5; color:#155a44 }
+nav button, .toolbar button { padding:8px 15px }
+button.primary { background:#20634f; color:white; padding:12px 18px; white-space:nowrap }
+button.primary:hover:enabled { background:#184936; color:white }
+.delete:hover:enabled { color:#af3d2c; background:#ffede8 }
+svg { width:18px; height:18px; flex:none }
+input, textarea, label, h2 { flex:1; min-width:0 }
+.add, ul, .editor, article, label, select { background:white; border-radius:14px; border:1px solid #dedfd7; box-shadow:0 3px 8px #263b2406 }
+.add, label { padding:7px 8px 7px 14px }
+.toolbar { margin:28px 0 14px; gap:4px }
+small { margin-left:auto; color:#66766c; font-size:13px }
+ul { padding:0; list-style:none; margin:0 }
+ul:empty { display:none }
+li { padding:12px 16px; gap:0 }
+li+li { border-top:1px solid #edf0ea }
+.task { flex:1; text-align:left; color:#283c33; font-size:16px; font-weight:500; gap:14px; overflow-wrap:anywhere; min-width:0 }
+.task span { border:1.5px solid #9cafa5; border-radius:6px; width:20px; height:20px; display:grid; place-items:center; flex:none }
+.task[aria-pressed=true] { color:#748078; text-decoration:line-through }
+.task[aria-pressed=true] span { background:#34846b; color:white; border-color:transparent }
+li .row { width:100% }
+li svg, article svg { width:16px; height:16px }
+article, .editor { padding:20px; margin-top:16px; overflow-wrap:anywhere }
+.editor input, textarea { width:100%; border-bottom:1px solid #ddd; border-radius:0; margin-bottom:10px; resize:vertical }
+.editor input, h2 { margin:0; font-size:20px; font-weight:600 }
+.editor small { margin:0 auto 0 0 }
+article p { white-space:pre-wrap }
+.tools { flex-wrap:wrap }
+label { padding-block:0; gap:0 }
+.empty, [role=status] { text-align:center; padding:32px; color:#657469 }
+[role=alert] { color:#ac351b }
+@media(max-width:640px) {
+  nav { padding:14px 4%; gap:0 }
+  strong { font-size:21px; margin-right:auto }
+  nav button { padding:8px }
+  b { display:none }
+  main { margin-top:22px }
+  section { padding:22px 16px; background-size:60% auto }
+  time { font-size:12px }
+  h1 { font-size:34px }
+  li, .add { padding:7px }
+  button.primary { padding:12px }
+  label { flex-basis:100% }
+  select { margin-right:auto }
+}
